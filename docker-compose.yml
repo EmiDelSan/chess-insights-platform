@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  # SERVICIO 1: Base de Datos 
+  neo4j-db:
+    image: neo4j:5-community
+    container_name: chess-neo4j
+    ports:
+      - "7474:7474" # HTTP
+      - "7687:7687" # Bolt
+    environment:
+      - NEO4J_AUTH=neo4j/ajedrez123
+    volumes:
+      - neo4j_data:/data
+
+  # SERVICIO 2: ETL 
+  chess-etl:
+    build: ./etl
+    container_name: chess-etl-worker
+    depends_on:
+      - neo4j-db
+    environment:
+      - YOUTUBE_API_KEY=PON_TU_CLAVE_AQUI
+      - DB_URI=bolt://neo4j-db:7687
+      - DB_USER=neo4j
+      - DB_PASS=ajedrez123
+    volumes:
+      - ./etl:/app
+    restart: on-failure
+
+  # SERVICIO 3: Dashboard 
+  chess-dashboard:
+    build: ./dashboard
+    container_name: chess-viz
+    ports:
+      - "8501:8501"
+    depends_on:
+      - neo4j-db
+    environment:
+      - DB_URI=bolt://neo4j-db:7687
+      - DB_USER=neo4j
+      - DB_PASS=ajedrez123
+    volumes:
+      - ./dashboard:/app
+
+volumes:
+  neo4j_data:
