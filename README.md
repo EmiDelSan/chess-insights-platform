@@ -37,7 +37,7 @@ El sistema sigue un patrón de microservicios desacoplados:
 
 1.  **Clonar el repositorio:**
     ```bash
-    git clone [https://github.com/TU_USUARIO/chess-insights-platform.git](https://github.com/TU_USUARIO/chess-insights-platform.git)
+    git clone [https://github.com/EmiDelSan/chess-insights-platform.git](https://github.com/TU_USUARIO/chess-insights-platform.git)
     cd chess-insights-platform
     ```
 
